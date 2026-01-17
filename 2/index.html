@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2196F3">
+    <title>Менеджер паролей</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        form {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="url"],
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        .password-item {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .password-item button {
+            margin-right: 5px;
+        }
+        .generator {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .generator label {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        .no-passwords {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Менеджер паролей</h1>
+
+    <div class="generator">
+        <h2>Генератор паролей</h2>
+        <label>
+            Длина: <input type="number" id="genLength" value="12" min="4" max="32">
+        </label>
+        <br>
+        <label><input type="checkbox" id="genUppercase" checked> Заглавные буквы</label>
+        <label><input type="checkbox" id="genLowercase" checked> Строчные буквы</label>
+        <label><input type="checkbox" id="genNumbers" checked> Цифры</label>
+        <label><input type="checkbox" id="genSymbols" checked> Символы</label>
+        <br>
+        <button type="button" id="generateBtn">Сгенерировать</button>
+    </div>
+
+    <form id="addForm">
+        <h2>Добавить новый пароль</h2>
+        <label>
+            Логин:
+            <input type="text" id="login" required>
+        </label>
+        <label>
+            Пароль:
+            <input type="text" id="password" required>
+        </label>
+        <label>
+            URL:
+            <input type="text" id="url" placeholder="https://example.com">
+        </label>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Сохраненные пароли</h2>
+    <div id="passwordList"></div>
+
+    <script src="storage.js"></script>
+    <script src="generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
